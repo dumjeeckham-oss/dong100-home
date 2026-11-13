@@ -94,7 +94,7 @@ const BannersContainer = ({ siteSettings }: BannersContainerProps) => {
               </p>
             </div>
             <a 
-              href="https://bcmedcoop.limefriends.com/bbs/write.php?bo_table=join_coop&join_md=coop" 
+              href="https://www.bcmedcoop.org/member/"
               target="_blank" 
               rel="noopener noreferrer"
               className="bg-white text-primary px-4 py-2.5 rounded-xl font-bold flex items-center justify-between hover:bg-white/90 transition-colors"
