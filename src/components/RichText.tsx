@@ -34,7 +34,7 @@ const RichText = ({ children, fallback, inline, className }: RichTextProps) => {
   return (
     <Wrapper className={className}>
       <ReactMarkdown
-        remarkPlugins={[remarkGfm, remarkBreaks]}
+        remarkPlugins={[[remarkGfm, { singleTilde: false }], remarkBreaks]}
         rehypePlugins={[rehypeRaw]}
         components={components}
       >

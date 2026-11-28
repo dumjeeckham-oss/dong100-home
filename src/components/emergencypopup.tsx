@@ -15,23 +15,27 @@ interface Props {
 
 const EmergencyPopup = ({ siteSettings }: Props) => {
   const [visible, setVisible] = useState(false);
+  // 팝업 내용이 바뀌면 '오늘 하루 보지 않기'를 눌렀던 사람에게도 새 내용을 다시 보여줌
+  const popupKey = [siteSettings?.popupTitle, siteSettings?.popupContent, siteSettings?.popupImage].join('|');
 
   useEffect(() => {
     if (!siteSettings?.popupEnabled) return;
 
     const dismissed = localStorage.getItem('emergency_popup_dismissed');
-    if (dismissed) {
+    const dismissedKey = localStorage.getItem('emergency_popup_dismissed_key');
+    if (dismissed && dismissedKey === popupKey) {
       const dismissedAt = parseInt(dismissed, 10);
       if (Date.now() - dismissedAt < 24 * 60 * 60 * 1000) return;
     }
 
     const timer = setTimeout(() => setVisible(true), 500);
     return () => clearTimeout(timer);
-  }, [siteSettings?.popupEnabled]);
+  }, [siteSettings?.popupEnabled, popupKey]);
 
   const handleClose = () => {
     setVisible(false);
     localStorage.setItem('emergency_popup_dismissed', String(Date.now()));
+    localStorage.setItem('emergency_popup_dismissed_key', popupKey);
   };
 
   if (!visible || !siteSettings?.popupEnabled) return null;
@@ -69,7 +73,7 @@ const EmergencyPopup = ({ siteSettings }: Props) => {
               className="w-full rounded-lg mb-4 object-cover"
             />
           )}
-          <div className="prose prose-sm max-w-none text-foreground/90"
+          <div className="prose prose-sm max-w-none text-foreground/90 [&_p]:whitespace-pre-wrap [&_li]:whitespace-pre-wrap"
             data-id={siteSettings._id}
             data-field="popupContent"
             data-type="siteSettings"

@@ -306,6 +306,15 @@ export const fetchArchivesDualSource = async () => {
 // 사이트 설정 데이터 병합
 // Preview 모드 → Sanity 우선 (Visual Editing 라이브 편집)
 // 일반 모드 → 마크다운 > Contentful > Sanity (안정적 콘텐츠)
+/** 긴급 팝업 필드만 골라냄 (Studio 입력값이 마크다운 파일보다 우선) */
+export const pickPopupSettings = (s: Partial<SiteSettings>) => ({
+  popupEnabled: s.popupEnabled === true,
+  popupEmoji: s.popupEmoji ?? undefined,
+  popupTitle: s.popupTitle ?? undefined,
+  popupContent: s.popupContent ?? undefined,
+  popupImage: s.popupImage ?? undefined,
+});
+
 export const fetchSiteSettingsDualSource = async () => {
   try {
     // Preview 모드: Sanity 데이터를 직접 보여줌 (Visual Editing 대상)
@@ -323,6 +332,8 @@ export const fetchSiteSettingsDualSource = async () => {
       ...sanitySettings,
       ...contentfulSettings,
       ...localSettings, // 마크다운 최우선
+      // 긴급 팝업은 /studio 사이트 설정에서 관리하므로 Sanity 값을 그대로 사용
+      ...(sanitySettings ? pickPopupSettings(sanitySettings) : {}),
       _id: sanitySettings?._id || '', // 참조용
     };
   } catch (error) {
